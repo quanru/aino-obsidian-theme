@@ -5,12 +5,17 @@
 
 body {
   --aino-accent-primary: #a87bb2;
+  --aino-accent-primary-rgb: 168, 123, 178;
   --aino-accent-secondary: #c27ba0;
+  --aino-accent-secondary-rgb: 194, 123, 160;
   --aino-accent-tertiary: #ea9999;
   --aino-accent-strong: #834691;
   --aino-success: #2f7a4b;
+  --aino-success-rgb: 47, 122, 75;
   --aino-warning: #905b11;
+  --aino-warning-rgb: 144, 91, 17;
   --aino-error: #c44536;
+  --aino-error-rgb: 196, 69, 54;
   --aino-gradient: linear-gradient(135deg, #a87bb2 0%, #c27ba0 48%, #ea9999 100%);
   --aino-radius-xs: 4px;
   --aino-radius-sm: 8px;
@@ -226,7 +231,9 @@ body {
   --aino-surface-muted: #28313b;
   --aino-surface-muted-strong: #313c47;
   --aino-accent-primary: #b272c0;
+  --aino-accent-primary-rgb: 178, 114, 192;
   --aino-accent-secondary: #c98fb5;
+  --aino-accent-secondary-rgb: 201, 143, 181;
   --aino-accent-tertiary: #ee9f9f;
   --aino-accent-strong: #bf91c9;
   --aino-accent-soft: #332b4b;
@@ -235,8 +242,11 @@ body {
   --aino-text-secondary: #b7c2cc;
   --aino-text-muted: #909da9;
   --aino-success: #5bb575;
+  --aino-success-rgb: 91, 181, 117;
   --aino-warning: #e3b159;
+  --aino-warning-rgb: 227, 177, 89;
   --aino-error: #e16e61;
+  --aino-error-rgb: 225, 110, 97;
   --aino-gradient: linear-gradient(135deg, #b272c0 0%, #c98fb5 48%, #ee9f9f 100%);
   --color-base-00: var(--aino-surface-canvas);
   --color-base-05: #192027;

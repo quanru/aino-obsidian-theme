@@ -80,7 +80,9 @@
 }
 
 .notice {
-  box-shadow: inset 0 0 0 1px var(--background-modifier-border), var(--shadow-s);
+  box-shadow:
+    inset 0 0 0 1px var(--background-modifier-border),
+    var(--shadow-s);
 }
 
 .theme-light .notice {
@@ -244,7 +246,7 @@ body .lifeos-view-module[data-lifeos-view='calendar'] {
     .callout[data-callout='info'],
     .callout[data-callout='todo']
   ) {
-  --callout-color: var(--aino-accent-primary);
+  --callout-color: var(--aino-accent-primary-rgb);
 }
 
 .theme-dark
@@ -255,19 +257,19 @@ body .lifeos-view-module[data-lifeos-view='calendar'] {
     .callout[data-callout='info'],
     .callout[data-callout='todo']
   ) {
-  --callout-color: var(--aino-accent-primary);
+  --callout-color: var(--aino-accent-primary-rgb);
 }
 
 :is(.callout[data-callout='tip'], .callout[data-callout='hint'], .callout[data-callout='example']) {
-  --callout-color: var(--aino-accent-secondary);
+  --callout-color: var(--aino-accent-secondary-rgb);
 }
 
 :is(.callout[data-callout='success'], .callout[data-callout='check'], .callout[data-callout='done']) {
-  --callout-color: var(--aino-success);
+  --callout-color: var(--aino-success-rgb);
 }
 
 :is(.callout[data-callout='warning'], .callout[data-callout='caution'], .callout[data-callout='question']) {
-  --callout-color: var(--aino-warning);
+  --callout-color: var(--aino-warning-rgb);
 }
 
 :is(
@@ -277,7 +279,7 @@ body .lifeos-view-module[data-lifeos-view='calendar'] {
   .callout[data-callout='failure'],
   .callout[data-callout='missing']
 ) {
-  --callout-color: var(--aino-error);
+  --callout-color: var(--aino-error-rgb);
 }
 
 .metadata-container {
