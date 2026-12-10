@@ -121,7 +121,7 @@ body:is(.theme-light, .theme-dark)
     .lifeos-ai-review-view .lifeos-review-period-navigation
   )
   button
-  > svg {
+  > svg.lucide {
   flex-shrink: 0;
 }
 

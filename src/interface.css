@@ -238,25 +238,13 @@ body .lifeos-view-module[data-lifeos-view='calendar'] {
   box-shadow: var(--shadow-s);
 }
 
-.theme-light
-  :is(
-    .callout[data-callout='note'],
-    .callout[data-callout='abstract'],
-    .callout[data-callout='summary'],
-    .callout[data-callout='info'],
-    .callout[data-callout='todo']
-  ) {
-  --callout-color: var(--aino-accent-primary-rgb);
-}
-
-.theme-dark
-  :is(
-    .callout[data-callout='note'],
-    .callout[data-callout='abstract'],
-    .callout[data-callout='summary'],
-    .callout[data-callout='info'],
-    .callout[data-callout='todo']
-  ) {
+:is(
+  .callout[data-callout='note'],
+  .callout[data-callout='abstract'],
+  .callout[data-callout='summary'],
+  .callout[data-callout='info'],
+  .callout[data-callout='todo']
+) {
   --callout-color: var(--aino-accent-primary-rgb);
 }
 
@@ -301,8 +289,7 @@ input[type='checkbox'] {
 
 .status-bar {
   border-color: var(--divider-color);
-  background: color-mix(in srgb, var(--background-secondary) 92%, transparent);
-  backdrop-filter: blur(12px);
+  background: var(--background-secondary);
 }
 
 .canvas-node-container {

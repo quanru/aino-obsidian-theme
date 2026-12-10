@@ -18,13 +18,11 @@ body {
   --aino-warning-rgb: 144, 91, 17;
   --aino-error: #c44536;
   --aino-error-rgb: 196, 69, 54;
-  --aino-gradient: linear-gradient(135deg, #a87bb2 0%, #c27ba0 48%, #ea9999 100%);
   --aino-radius-xs: 4px;
   --aino-radius-sm: 8px;
   --aino-radius-md: 12px;
   --aino-radius-lg: 16px;
   --aino-motion-fast: 140ms;
-  --aino-motion-normal: 180ms;
   --aino-motion-curve: cubic-bezier(0.2, 0.8, 0.2, 1);
   --radius-s: var(--aino-radius-xs);
   --radius-m: var(--aino-radius-sm);
@@ -249,7 +247,6 @@ body {
   --aino-warning-rgb: 227, 177, 89;
   --aino-error: #e16e61;
   --aino-error-rgb: 225, 110, 97;
-  --aino-gradient: linear-gradient(135deg, #b272c0 0%, #c98fb5 48%, #ee9f9f 100%);
   --color-base-00: var(--aino-surface-canvas);
   --color-base-05: #192027;
   --color-base-10: var(--aino-surface-panel);
@@ -610,25 +607,13 @@ body .lifeos-view-module[data-lifeos-view='calendar'] {
   box-shadow: var(--shadow-s);
 }
 
-.theme-light
-  :is(
-    .callout[data-callout='note'],
-    .callout[data-callout='abstract'],
-    .callout[data-callout='summary'],
-    .callout[data-callout='info'],
-    .callout[data-callout='todo']
-  ) {
-  --callout-color: var(--aino-accent-primary-rgb);
-}
-
-.theme-dark
-  :is(
-    .callout[data-callout='note'],
-    .callout[data-callout='abstract'],
-    .callout[data-callout='summary'],
-    .callout[data-callout='info'],
-    .callout[data-callout='todo']
-  ) {
+:is(
+  .callout[data-callout='note'],
+  .callout[data-callout='abstract'],
+  .callout[data-callout='summary'],
+  .callout[data-callout='info'],
+  .callout[data-callout='todo']
+) {
   --callout-color: var(--aino-accent-primary-rgb);
 }
 
@@ -673,8 +658,7 @@ input[type='checkbox'] {
 
 .status-bar {
   border-color: var(--divider-color);
-  background: color-mix(in srgb, var(--background-secondary) 92%, transparent);
-  backdrop-filter: blur(12px);
+  background: var(--background-secondary);
 }
 
 .canvas-node-container {
@@ -839,7 +823,7 @@ body:is(.theme-light, .theme-dark)
     .lifeos-ai-review-view .lifeos-review-period-navigation
   )
   button
-  > svg {
+  > svg.lucide {
   flex-shrink: 0;
 }
 
@@ -966,81 +950,61 @@ body.is-mobile .lifeos-calendar-feature__header {
 }
 /* stylelint-enable selector-class-pattern */
 
-/* Opt in on the scrolling element itself. Keep fixed headers and actions outside it. */
-@property --studio-scroll-start-fade {
-  syntax: '<length>';
-  inherits: false;
-  /* stylelint-disable-next-line length-zero-no-unit -- Registered <length> requires a dimension. */
-  initial-value: 0px;
-}
-
-@property --studio-scroll-end-fade {
-  syntax: '<length>';
-  inherits: false;
-  /* stylelint-disable-next-line length-zero-no-unit -- Registered <length> requires a dimension. */
-  initial-value: 0px;
-}
-
-@keyframes studio-scroll-start-fade {
-  from {
-    --studio-scroll-start-fade: 0px;
-  }
-
-  to {
-    --studio-scroll-start-fade: 14px;
-  }
-}
-
-@keyframes studio-scroll-end-fade {
-  from {
-    --studio-scroll-end-fade: 14px;
-  }
-
-  to {
-    --studio-scroll-end-fade: 0px;
-  }
-}
-
-@supports (animation-timeline: scroll(self block)) and (animation-range: 0% 14px) {
+/* Compositor-only scroll edge fade for Obsidian sidebar lists. */
+@supports (container-type: scroll-state) {
   @media (forced-colors: none) and (prefers-contrast: no-preference) {
-    :is(.nav-files-container, .search-result-container, .tag-container):not(:focus-within, :focus-visible) {
-      mask-image: linear-gradient(
-        var(--studio-scroll-fade-direction, to bottom),
-        transparent,
-        #000 var(--studio-scroll-start-fade),
-        #000 calc(100% - var(--studio-scroll-end-fade)),
-        transparent
-      );
-      animation:
-        studio-scroll-start-fade auto linear both,
-        studio-scroll-end-fade auto linear both;
-      animation-timeline: scroll(self block), scroll(self block);
-
-      /* Scroll metrics can differ by a few pixels at fractional zoom and with overlay scrollbars. */
-      animation-range:
-        3px 17px,
-        calc(100% - 17px) calc(100% - 3px);
+    .nav-files-container {
+      --studio-fade-top: calc(var(--size-4-1) * -1);
+      --studio-fade-bottom: calc(var(--size-4-6) * -1);
     }
 
-    /* stylelint-disable selector-class-pattern -- Shared inline-axis modifier. */
-    .studio-scroll-edge-fade--inline:not(:focus-within, :focus-visible) {
-      --studio-scroll-fade-direction: to right;
-
-      animation-timeline: scroll(self inline), scroll(self inline);
+    .search-result-container {
+      --studio-fade-top: calc(var(--size-4-3) * -1);
+      --studio-fade-bottom: calc(var(--size-4-3) * -1);
     }
 
-    .studio-scroll-edge-fade--inline:dir(rtl) {
-      --studio-scroll-fade-direction: to left;
+    .tag-container {
+      --studio-fade-top: calc(var(--size-4-3) * -1);
+      --studio-fade-bottom: calc(var(--size-4-8) * -1);
     }
 
-    /* stylelint-enable selector-class-pattern */
+    :is(.nav-files-container, .search-result-container, .tag-container) {
+      container-type: scroll-state;
+    }
 
-    @media (prefers-reduced-motion: reduce) {
-      :is(.nav-files-container, .search-result-container, .tag-container):not(:focus-within, :focus-visible) {
-        animation-timing-function: step-end, step-end;
-        animation-range:
-          3px 4px,
-          calc(100% - 4px) calc(100% - 3px);
+    :is(.nav-files-container, .search-result-container, .tag-container)::before,
+    :is(.nav-files-container, .search-result-container, .tag-container)::after {
+      content: '';
+      position: sticky;
+      z-index: 1;
+      display: block;
+      height: 14px;
+      opacity: 0;
+      pointer-events: none;
+      will-change: opacity;
+    }
+
+    :is(.nav-files-container, .search-result-container, .tag-container)::before {
+      top: var(--studio-fade-top, 0);
+      margin-bottom: -14px;
+      background: linear-gradient(to bottom, var(--background-secondary), transparent);
+    }
+
+    :is(.nav-files-container, .search-result-container, .tag-container)::after {
+      bottom: var(--studio-fade-bottom, 0);
+      margin-top: -14px;
+      background: linear-gradient(to top, var(--background-secondary), transparent);
+    }
+
+    @container scroll-state(scrollable: top) {
+      :is(.nav-files-container, .search-result-container, .tag-container)::before {
+        opacity: 1;
+      }
+    }
+
+    @container scroll-state(scrollable: bottom) {
+      :is(.nav-files-container, .search-result-container, .tag-container)::after {
+        opacity: 1;
       }
     }
   }
